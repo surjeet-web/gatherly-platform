@@ -1,0 +1,6496 @@
+{
+  "meta": {
+    "product": "Gatherly",
+    "version": "v13.1-compliance",
+    "brandTier": "Luxury",
+    "agentic": false,
+    "motionSignatures": [
+      "The Reveal",
+      "The Seal",
+      "The Curtain"
+    ],
+    "screenCount": 128,
+    "sourceNote": "Untitled.txt is truncated inside a CSS block at line 2129; all readable requirements are represented."
+  },
+  "defaults": {
+    "provenance": "DERIVED",
+    "states": [
+      {
+        "id": "default",
+        "description": "The primary content is visible and the main action is clear."
+      },
+      {
+        "id": "loading",
+        "description": "A layout-matched skeleton appears within 200ms without shifting content."
+      },
+      {
+        "id": "empty",
+        "description": "A specific empty state explains why the area is empty and offers the next action."
+      },
+      {
+        "id": "error",
+        "description": "A specific, recoverable message explains what happened and how to continue."
+      },
+      {
+        "id": "offline",
+        "description": "A persistent banner explains connectivity loss and preserves local input."
+      }
+    ],
+    "copy": {
+      "title": "{screen-specific title}",
+      "body": "{screen-specific supporting copy}",
+      "primary": "{contextual primary verb}",
+      "secondary": "{contextual secondary verb}",
+      "empty": "Nothing here yet. Here is the most useful next step.",
+      "error": "We couldn’t complete that action. Your information is safe. Please try again.",
+      "success": "Done. Your changes are saved.",
+      "loading": "Getting things ready…"
+    },
+    "analytics": [
+      "screen_view",
+      "primary_action_tapped",
+      "validation_error",
+      "submit_started",
+      "submit_succeeded",
+      "submit_failed"
+    ],
+    "motion": {
+      "entrance": "The Reveal: background 0ms, content 120ms, controls 280ms; 800ms ease-out.",
+      "idle": "At most one ambient loop; disabled for reduced motion.",
+      "interaction": "Press scale 0.985 with no luxury overshoot; release settles at 220ms.",
+      "exit": "Reverse at 60% duration; content first, background last.",
+      "fallback": "Crossfade 180ms with no parallax, sheen, or particles."
+    },
+    "accessibility": {
+      "contrast": "WCAG 2.2 AA; body text >= 4.5:1, large text and UI >= 3:1.",
+      "targets": "Minimum 44x44 CSS pixels.",
+      "keyboard": "Logical tab order, visible focus, Escape closes overlays.",
+      "screenReader": "Semantic landmarks, names, states, and live status announcements.",
+      "motion": "Respects prefers-reduced-motion.",
+      "text": "Supports 200% without losing critical actions."
+    },
+    "edgeCases": [
+      "Long event names wrap without truncating the primary action.",
+      "Missing optional content falls back to concise organizer copy.",
+      "Slow imagery retains layout dimensions and shows a neutral placeholder.",
+      "Network loss preserves typed form values.",
+      "Double-tap submit is idempotent and does not create duplicate registrations.",
+      "Session expiry returns the user to the intended destination after sign-in.",
+      "Concurrent capacity changes are rechecked on the server.",
+      "Large participant lists remain searchable and paginated.",
+      "Screen readers announce status changes and validation errors.",
+      "Keyboard focus is trapped in dialogs and restored on close.",
+      "200% text scaling keeps critical actions visible.",
+      "Reduced-motion preference removes non-essential animation.",
+      "RTL mirroring preserves IDs, dates, URLs, and data direction.",
+      "Small screens use full-width actions and stacked form fields.",
+      "Deleted records return a consistent not-found response.",
+      "Timezone differences are displayed with an explicit event time zone."
+    ],
+    "data": {
+      "source": "Organization-scoped API or published public projection.",
+      "cache": "Private no-store for organizer data; public pages revalidated on publish.",
+      "realtime": "Polling or refresh after mutations; no hidden background writes."
+    },
+    "luxuryTest": {
+      "squint": "One focal point and clear hierarchy.",
+      "mute": "Type and contrast carry the composition without color.",
+      "freeze": "Every paused frame remains balanced.",
+      "removeOne": "The loudest effect can be removed without loss of meaning.",
+      "slowMotion": "Reveal and settle remain intentional at 0.25x."
+    }
+  },
+  "screens": [
+    {
+      "id": "A1",
+      "name": "Cinematic welcome",
+      "group": "A",
+      "emotion": "curious → oriented",
+      "entry": "/",
+      "exits": "/login,/signup",
+      "why": "Establish the brand promise and route guests confidently.",
+      "components": [
+        "BrandMark",
+        "DisplayTitle",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "A1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "Value proposition",
+      "group": "A",
+      "emotion": "uncertain → interested",
+      "entry": "/",
+      "exits": "/signup",
+      "why": "Explain the core outcome before asking for commitment.",
+      "components": [
+        "EditorialHero",
+        "Badge",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "A2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "Organization sign-up",
+      "group": "A",
+      "emotion": "interested → committed",
+      "entry": "/signup",
+      "exits": "/dashboard",
+      "why": "Create the tenant boundary and owner identity.",
+      "components": [
+        "AuthTemplate",
+        "Field",
+        "Input",
+        "Checkbox",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "A3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "Sign-up success",
+      "group": "A",
+      "emotion": "committed → welcomed",
+      "entry": "/signup",
+      "exits": "/dashboard",
+      "why": "Confirm workspace creation and expose the next best action.",
+      "components": [
+        "CelebrationTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "A4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "First-run checklist",
+      "group": "A",
+      "emotion": "welcomed → guided",
+      "entry": "/dashboard",
+      "exits": "/events/new",
+      "why": "Reduce blank-workspace anxiety with five concrete steps.",
+      "components": [
+        "Checklist",
+        "Card",
+        "Progress"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "A5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "Guest event browse",
+      "group": "A",
+      "emotion": "curious → informed",
+      "entry": "/e/:slug",
+      "exits": "/e/:slug/register",
+      "why": "Allow discovery without authentication.",
+      "components": [
+        "PublicHeader",
+        "PublicHero",
+        "Section"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "A6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "A6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "Sign in",
+      "group": "B",
+      "emotion": "returning → authenticated",
+      "entry": "/login",
+      "exits": "/dashboard",
+      "why": "Authenticate the organization owner.",
+      "components": [
+        "AuthTemplate",
+        "Field",
+        "Input",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "B1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Forgot password",
+      "group": "B",
+      "emotion": "blocked → hopeful",
+      "entry": "/forgot-password",
+      "exits": "/login",
+      "why": "Start account recovery without exposing account existence.",
+      "components": [
+        "AuthTemplate",
+        "Field",
+        "Input",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "B2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Reset link sent",
+      "group": "B",
+      "emotion": "hopeful → reassured",
+      "entry": "/forgot-password",
+      "exits": "/login",
+      "why": "Confirm recovery instruction without leaking identity.",
+      "components": [
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "B3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "New password",
+      "group": "B",
+      "emotion": "reassured → secure",
+      "entry": "/reset-password",
+      "exits": "/login",
+      "why": "Set a strong replacement credential.",
+      "components": [
+        "AuthTemplate",
+        "PasswordField",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "B4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "name": "Session expired",
+      "group": "B",
+      "emotion": "confused → informed",
+      "entry": "protected route",
+      "exits": "/login",
+      "why": "Explain re-authentication and preserve intended destination.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "B5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "name": "Account inactive",
+      "group": "B",
+      "emotion": "blocked → supported",
+      "entry": "/login",
+      "exits": "/help",
+      "why": "Explain organization suspension and a support path.",
+      "components": [
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "B6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "name": "Suspicious login alert",
+      "group": "B",
+      "emotion": "unsafe → protected",
+      "entry": "email",
+      "exits": "/settings/security",
+      "why": "Warn about unrecognized access and offer session revocation.",
+      "components": [
+        "NotificationRow",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-08",
+      "subScreens": [
+        {
+          "id": "B7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "name": "Email verification",
+      "group": "B",
+      "emotion": "pending → verified",
+      "entry": "email",
+      "exits": "/dashboard",
+      "why": "Verify ownership of the organization email.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-08",
+      "subScreens": [
+        {
+          "id": "B8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "B8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "name": "Workspace overview",
+      "group": "C",
+      "emotion": "aware → in control",
+      "entry": "/dashboard",
+      "exits": "/events,/events/new",
+      "why": "Show the health of the organizer’s entire portfolio.",
+      "components": [
+        "WorkspaceShell",
+        "StatCard",
+        "EventCard",
+        "ActivityList"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Events list",
+      "group": "C",
+      "emotion": "in control → focused",
+      "entry": "/events",
+      "exits": "/events/new,/events/:id",
+      "why": "Find and filter every event.",
+      "components": [
+        "WorkspaceShell",
+        "Tabs",
+        "SearchInput",
+        "EventCard"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Participants list",
+      "group": "C",
+      "emotion": "focused → informed",
+      "entry": "/participants",
+      "exits": "/events/:id/participants",
+      "why": "Find people across all events.",
+      "components": [
+        "WorkspaceShell",
+        "DataTable",
+        "SearchInput"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Analytics",
+      "group": "C",
+      "emotion": "informed → insightful",
+      "entry": "/analytics",
+      "exits": "/events/:id",
+      "why": "Reveal registration momentum and acquisition channels.",
+      "components": [
+        "WorkspaceShell",
+        "StatCard",
+        "BarChart",
+        "Progress"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Settings",
+      "group": "C",
+      "emotion": "in control → configured",
+      "entry": "/settings",
+      "exits": "/dashboard",
+      "why": "Manage organization identity and preferences.",
+      "components": [
+        "WorkspaceShell",
+        "Field",
+        "Switch",
+        "Card"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "name": "Help center",
+      "group": "C",
+      "emotion": "blocked → enabled",
+      "entry": "/help",
+      "exits": "support form",
+      "why": "Provide guidance and a human escape hatch.",
+      "components": [
+        "WorkspaceShell",
+        "Accordion",
+        "Card"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "name": "Notifications",
+      "group": "C",
+      "emotion": "unaware → caught up",
+      "entry": "header",
+      "exits": "event detail",
+      "why": "Surface registrations and platform updates.",
+      "components": [
+        "Drawer",
+        "NotificationRow",
+        "Badge"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "name": "Global search",
+      "group": "C",
+      "emotion": "uncertain → found",
+      "entry": "header",
+      "exits": "event or participant",
+      "why": "Search across events and participants.",
+      "components": [
+        "Modal",
+        "SearchInput",
+        "ListRow"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "C8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "C8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "name": "Event overview",
+      "group": "D",
+      "emotion": "managing → confident",
+      "entry": "/events/:id",
+      "exits": "event tabs",
+      "why": "Summarize event health and next actions.",
+      "components": [
+        "EventShell",
+        "StatCard",
+        "BarChart",
+        "ActivityList"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "name": "Event details edit",
+      "group": "D",
+      "emotion": "confident → accurate",
+      "entry": "/events/:id/settings",
+      "exits": "/events/:id",
+      "why": "Update the canonical event record.",
+      "components": [
+        "FormTemplate",
+        "Field",
+        "Input",
+        "Select",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "name": "Event duplicate",
+      "group": "D",
+      "emotion": "efficient → leveraged",
+      "entry": "event menu",
+      "exits": "/events/new",
+      "why": "Reuse a proven event structure safely.",
+      "components": [
+        "ActionSheet",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-04",
+      "subScreens": [
+        {
+          "id": "D3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "name": "Event archive",
+      "group": "D",
+      "emotion": "cluttered → organized",
+      "entry": "event menu",
+      "exits": "/events",
+      "why": "Remove finished events from active workflows.",
+      "components": [
+        "ConfirmDialog",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-04",
+      "subScreens": [
+        {
+          "id": "D4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "name": "Event delete",
+      "group": "D",
+      "emotion": "decisive → resolved",
+      "entry": "/events/:id/settings",
+      "exits": "/events",
+      "why": "Permanently remove an event with explicit confirmation.",
+      "components": [
+        "ConfirmDialog",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "name": "Event cancel",
+      "group": "D",
+      "emotion": "changed → closed",
+      "entry": "/events/:id/settings",
+      "exits": "/events/:id",
+      "why": "Close an event while preserving participant records.",
+      "components": [
+        "ConfirmDialog",
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "name": "Public event page",
+      "group": "D",
+      "emotion": "curious → convinced",
+      "entry": "/e/:slug",
+      "exits": "registration",
+      "why": "Tell the event story and answer practical questions.",
+      "components": [
+        "PublicHeader",
+        "PublicHero",
+        "PublicSection",
+        "RegisterCard"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "name": "Event schedule",
+      "group": "D",
+      "emotion": "interested → prepared",
+      "entry": "public page",
+      "exits": "registration",
+      "why": "Help attendees understand how the day flows.",
+      "components": [
+        "Timeline",
+        "ScheduleRow"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "name": "Speakers and guests",
+      "group": "D",
+      "emotion": "interested → trusting",
+      "entry": "public page",
+      "exits": "registration",
+      "why": "Build credibility through people and expertise.",
+      "components": [
+        "SpeakerGrid",
+        "Avatar"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D9.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D9.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D9.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D9.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D9.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D9.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "Sponsors",
+      "group": "D",
+      "emotion": "interested → reassured",
+      "entry": "public page",
+      "exits": "registration",
+      "why": "Show institutional support and partner trust.",
+      "components": [
+        "SponsorRow",
+        "Logo"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D10.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D10.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D10.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D10.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D10.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D10.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "name": "Venue details",
+      "group": "D",
+      "emotion": "interested → ready",
+      "entry": "public page",
+      "exits": "maps",
+      "why": "Remove location and accessibility uncertainty.",
+      "components": [
+        "VenueMap",
+        "DefinitionList"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D11.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D11.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D11.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D11.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D11.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D11.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "name": "FAQs",
+      "group": "D",
+      "emotion": "hesitant → ready",
+      "entry": "public page",
+      "exits": "registration",
+      "why": "Resolve common objections before registration.",
+      "components": [
+        "Accordion",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D12.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D12.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D12.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D12.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D12.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D12.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "name": "Contact information",
+      "group": "D",
+      "emotion": "blocked → supported",
+      "entry": "public page",
+      "exits": "email",
+      "why": "Provide a direct human contact path.",
+      "components": [
+        "ContactRow",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D13.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D13.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D13.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D13.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D13.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D13.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "name": "Event not found",
+      "group": "D",
+      "emotion": "confused → recovered",
+      "entry": "invalid URL",
+      "exits": "/events",
+      "why": "Explain broken or unpublished links without leaking data.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "D14.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D14.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D14.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D14.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D14.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "D14.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "name": "Share event",
+      "group": "E",
+      "emotion": "proud → connected",
+      "entry": "event header",
+      "exits": "share sheet",
+      "why": "Distribute the public link with a useful preview.",
+      "components": [
+        "ShareSheet",
+        "CopyField",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-03",
+      "subScreens": [
+        {
+          "id": "E1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "name": "Report event",
+      "group": "E",
+      "emotion": "concerned → heard",
+      "entry": "public page",
+      "exits": "report confirmation",
+      "why": "Allow participants to flag inappropriate content.",
+      "components": [
+        "Modal",
+        "Field",
+        "Textarea",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "medium",
+      "future": "F-05",
+      "subScreens": [
+        {
+          "id": "E2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "name": "Trust and safety center",
+      "group": "E",
+      "emotion": "concerned → safe",
+      "entry": "/help/safety",
+      "exits": "report form",
+      "why": "Explain safety standards and moderation.",
+      "components": [
+        "Card",
+        "Accordion",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-05",
+      "subScreens": [
+        {
+          "id": "E3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "name": "Organization public profile",
+      "group": "E",
+      "emotion": "curious → trusting",
+      "entry": "organizer link",
+      "exits": "organizer events",
+      "why": "Show the people and philosophy behind events.",
+      "components": [
+        "ProfileHeader",
+        "EventCard"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-06",
+      "subScreens": [
+        {
+          "id": "E4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "E4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "name": "Create event hub",
+      "group": "F",
+      "emotion": "inspired → started",
+      "entry": "/events/new",
+      "exits": "wizard",
+      "why": "Choose the event creation path.",
+      "components": [
+        "Card",
+        "Button",
+        "TemplatePicker"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "Wizard essentials",
+      "group": "F",
+      "emotion": "started → defined",
+      "entry": "/events/new",
+      "exits": "wizard media",
+      "why": "Capture the canonical event details.",
+      "components": [
+        "Stepper",
+        "FormTemplate",
+        "Field",
+        "Input"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "Wizard media",
+      "group": "F",
+      "emotion": "defined → expressive",
+      "entry": "wizard",
+      "exits": "wizard template",
+      "why": "Add banner, logo, video, capacity, and dates.",
+      "components": [
+        "UploadZone",
+        "ImagePreview",
+        "Field",
+        "Input"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "name": "Template picker",
+      "group": "F",
+      "emotion": "expressive → styled",
+      "entry": "wizard",
+      "exits": "wizard review",
+      "why": "Choose the visual starting point.",
+      "components": [
+        "TemplateCard",
+        "Badge",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "name": "Wizard review",
+      "group": "F",
+      "emotion": "styled → ready",
+      "entry": "wizard",
+      "exits": "event overview",
+      "why": "Review all details before publishing.",
+      "components": [
+        "PreviewFrame",
+        "DefinitionList",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "name": "Landing builder",
+      "group": "F",
+      "emotion": "ready → distinctive",
+      "entry": "/events/:id/landing",
+      "exits": "preview",
+      "why": "Compose the public event story without code.",
+      "components": [
+        "BuilderLayout",
+        "SectionList",
+        "LivePreview",
+        "Field"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "name": "Section editor",
+      "group": "F",
+      "emotion": "distinctive → precise",
+      "entry": "landing builder",
+      "exits": "landing builder",
+      "why": "Edit one section’s heading, content, and visibility.",
+      "components": [
+        "Field",
+        "Input",
+        "Textarea",
+        "Switch",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "name": "Add section sheet",
+      "group": "F",
+      "emotion": "expansive → structured",
+      "entry": "landing builder",
+      "exits": "landing builder",
+      "why": "Add a proven content section type.",
+      "components": [
+        "Modal",
+        "ListRow",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "name": "Theme customizer",
+      "group": "F",
+      "emotion": "structured → branded",
+      "entry": "landing builder",
+      "exits": "landing builder",
+      "why": "Adjust accent color and typography.",
+      "components": [
+        "Modal",
+        "ColorSwatch",
+        "Select",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F9.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F9.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F9.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F9.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F9.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F9.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "Form builder",
+      "group": "F",
+      "emotion": "precise → intentional",
+      "entry": "/events/:id/form",
+      "exits": "preview",
+      "why": "Choose exactly what participant data to collect.",
+      "components": [
+        "FieldBuilderList",
+        "FieldPreview",
+        "Switch",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F10.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F10.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F10.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F10.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F10.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F10.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "Field editor",
+      "group": "F",
+      "emotion": "intentional → validated",
+      "entry": "form builder",
+      "exits": "form builder",
+      "why": "Configure type, options, requirement, and constraints.",
+      "components": [
+        "Modal",
+        "Field",
+        "Select",
+        "Textarea",
+        "Input"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F11.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F11.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F11.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F11.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F11.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F11.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "name": "Ticket manager",
+      "group": "F",
+      "emotion": "intentional → bounded",
+      "entry": "/events/:id/tickets",
+      "exits": "public page",
+      "why": "Control categories and capacity.",
+      "components": [
+        "TicketCard",
+        "Progress",
+        "Modal",
+        "Field"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F12.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F12.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F12.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F12.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F12.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F12.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "name": "Ticket editor",
+      "group": "F",
+      "emotion": "bounded → accurate",
+      "entry": "ticket manager",
+      "exits": "ticket manager",
+      "why": "Edit category name, description, and capacity.",
+      "components": [
+        "Modal",
+        "Field",
+        "Input",
+        "Textarea"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F13.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F13.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F13.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F13.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F13.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F13.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "name": "Publish event",
+      "group": "F",
+      "emotion": "ready → live",
+      "entry": "event settings",
+      "exits": "public page",
+      "why": "Make the event publicly accessible.",
+      "components": [
+        "ConfirmDialog",
+        "Button",
+        "Alert"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F14.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F14.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F14.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F14.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F14.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F14.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "name": "Unpublish event",
+      "group": "F",
+      "emotion": "live → private",
+      "entry": "event settings",
+      "exits": "event overview",
+      "why": "Hide the public page while preserving data.",
+      "components": [
+        "ConfirmDialog",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F15.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F15.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F15.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F15.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F15.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F15.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "Registration window editor",
+      "group": "F",
+      "emotion": "bounded → timed",
+      "entry": "ticket manager",
+      "exits": "ticket manager",
+      "why": "Define when registration opens and closes.",
+      "components": [
+        "DatePicker",
+        "Field",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "F16.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F16.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F16.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F16.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F16.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "F16.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "Free ticket selection",
+      "group": "G",
+      "emotion": "choosing → committed",
+      "entry": "public page",
+      "exits": "registration",
+      "why": "Select a free attendance category.",
+      "components": [
+        "TicketChoice",
+        "Badge",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "Registration review",
+      "group": "G",
+      "emotion": "committed → checked",
+      "entry": "registration",
+      "exits": "confirmation",
+      "why": "Review ticket and participant details before submit.",
+      "components": [
+        "ReviewCard",
+        "DefinitionList",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "name": "Registration processing",
+      "group": "G",
+      "emotion": "checked → waiting",
+      "entry": "registration submit",
+      "exits": "confirmation",
+      "why": "Prevent duplicate submissions and explain progress.",
+      "components": [
+        "Button",
+        "Progress",
+        "StatusLine"
+      ],
+      "roles": "guest",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "name": "Registration success",
+      "group": "G",
+      "emotion": "waiting → delighted",
+      "entry": "registration submit",
+      "exits": "/ticket/:id",
+      "why": "Confirm the seat and provide the ticket.",
+      "components": [
+        "CelebrationTemplate",
+        "TicketStub",
+        "QRCode",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "name": "Registration closed",
+      "group": "G",
+      "emotion": "interested → informed",
+      "entry": "public page",
+      "exits": "other events",
+      "why": "Explain capacity, date, or publication closure.",
+      "components": [
+        "Alert",
+        "EmptyState",
+        "Button"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "name": "Category sold out",
+      "group": "G",
+      "emotion": "choosing → adaptable",
+      "entry": "registration",
+      "exits": "other category",
+      "why": "Prevent selection of a full category.",
+      "components": [
+        "TicketChoice",
+        "Alert"
+      ],
+      "roles": "guest",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G7",
+      "name": "Ticket download",
+      "group": "G",
+      "emotion": "delighted → prepared",
+      "entry": "confirmation",
+      "exits": "print",
+      "why": "Provide a portable ticket with QR payload.",
+      "components": [
+        "Button",
+        "TicketStub",
+        "QRCode"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "G8",
+      "name": "Ticket print",
+      "group": "G",
+      "emotion": "prepared → ready",
+      "entry": "confirmation",
+      "exits": "printer",
+      "why": "Render a clean printable confirmation.",
+      "components": [
+        "PrintTemplate",
+        "TicketStub"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "G8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "G8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "H1",
+      "name": "Profile settings",
+      "group": "H",
+      "emotion": "in control → accurate",
+      "entry": "/settings",
+      "exits": "/settings",
+      "why": "Edit organization identity.",
+      "components": [
+        "Field",
+        "Input",
+        "Textarea",
+        "UploadZone"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "H1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Notification preferences",
+      "group": "H",
+      "emotion": "in control → comfortable",
+      "entry": "/settings",
+      "exits": "/settings",
+      "why": "Choose which emails and alerts to receive.",
+      "components": [
+        "Switch",
+        "SettingsRow"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "H2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Security settings",
+      "group": "H",
+      "emotion": "safe → safer",
+      "entry": "/settings/security",
+      "exits": "/login",
+      "why": "Manage password and active sessions.",
+      "components": [
+        "SettingsRow",
+        "Button",
+        "Badge"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "F-08",
+      "subScreens": [
+        {
+          "id": "H3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Billing settings",
+      "group": "H",
+      "emotion": "informed → supported",
+      "entry": "/settings/billing",
+      "exits": "billing portal",
+      "why": "Show plan and billing management path.",
+      "components": [
+        "PlanCard",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-07",
+      "subScreens": [
+        {
+          "id": "H4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "name": "Data export",
+      "group": "H",
+      "emotion": "in control → portable",
+      "entry": "/settings/data",
+      "exits": "download",
+      "why": "Export organization-owned data.",
+      "components": [
+        "Button",
+        "Progress",
+        "Alert"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-09",
+      "subScreens": [
+        {
+          "id": "H5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "name": "Delete organization",
+      "group": "H",
+      "emotion": "decisive → resolved",
+      "entry": "/settings",
+      "exits": "/login",
+      "why": "Permanently close the tenant with strong confirmation.",
+      "components": [
+        "ConfirmDialog",
+        "TypeToConfirm",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "H6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "H6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "name": "Search entry",
+      "group": "I",
+      "emotion": "uncertain → searching",
+      "entry": "header",
+      "exits": "search results",
+      "why": "Open workspace search.",
+      "components": [
+        "SearchInput",
+        "Modal"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "I1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "name": "Search results",
+      "group": "I",
+      "emotion": "searching → found",
+      "entry": "search",
+      "exits": "detail",
+      "why": "Show matching events and participants.",
+      "components": [
+        "DataTable",
+        "ListRow",
+        "Badge"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "I2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "name": "No results",
+      "group": "I",
+      "emotion": "found nothing → guided",
+      "entry": "search",
+      "exits": "clear filters",
+      "why": "Offer recovery when search has no matches.",
+      "components": [
+        "EmptyState",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "I3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "name": "Event filters",
+      "group": "I",
+      "emotion": "browsing → focused",
+      "entry": "/events",
+      "exits": "filtered list",
+      "why": "Narrow events by status and query.",
+      "components": [
+        "Tabs",
+        "Select",
+        "SearchInput"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "I4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "I5",
+      "name": "Participant filters",
+      "group": "I",
+      "emotion": "browsing → focused",
+      "entry": "participants",
+      "exits": "filtered table",
+      "why": "Narrow participants by category, date, and query.",
+      "components": [
+        "SearchInput",
+        "Select",
+        "DatePicker"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "I5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "I5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J1",
+      "name": "Confirm dialog",
+      "group": "J",
+      "emotion": "uncertain → deliberate",
+      "entry": "destructive action",
+      "exits": "parent",
+      "why": "Prevent accidental destructive actions.",
+      "components": [
+        "Modal",
+        "Button",
+        "Alert"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "name": "Action sheet",
+      "group": "J",
+      "emotion": "unsure → oriented",
+      "entry": "event menu",
+      "exits": "action",
+      "why": "Present contextual event actions.",
+      "components": [
+        "Drawer",
+        "ListRow",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "name": "Notification drawer",
+      "group": "J",
+      "emotion": "unaware → informed",
+      "entry": "header",
+      "exits": "notification target",
+      "why": "Review recent activity without leaving context.",
+      "components": [
+        "Drawer",
+        "NotificationRow",
+        "Badge"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "name": "Image viewer",
+      "group": "J",
+      "emotion": "curious → informed",
+      "entry": "media",
+      "exits": "media",
+      "why": "Inspect uploaded event imagery.",
+      "components": [
+        "Modal",
+        "Image",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "name": "Media upload states",
+      "group": "J",
+      "emotion": "preparing → ready",
+      "entry": "upload zone",
+      "exits": "form",
+      "why": "Explain progress, validation, and failures.",
+      "components": [
+        "UploadZone",
+        "Progress",
+        "Alert"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "name": "Toast success",
+      "group": "J",
+      "emotion": "completed → reassured",
+      "entry": "action",
+      "exits": "none",
+      "why": "Confirm successful state changes.",
+      "components": [
+        "Toast",
+        "Icon"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "name": "Toast error",
+      "group": "J",
+      "emotion": "failed → recoverable",
+      "entry": "action",
+      "exits": "retry",
+      "why": "Explain failures and a recovery path.",
+      "components": [
+        "Toast",
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "J7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "name": "Coach marks",
+      "group": "J",
+      "emotion": "new → competent",
+      "entry": "first run",
+      "exits": "feature",
+      "why": "Teach one action at a time.",
+      "components": [
+        "CoachMark",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-10",
+      "subScreens": [
+        {
+          "id": "J8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "J8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "K1",
+      "name": "First event published",
+      "group": "K",
+      "emotion": "accomplished → proud",
+      "entry": "publish",
+      "exits": "event page",
+      "why": "Celebrate the first meaningful milestone.",
+      "components": [
+        "CelebrationTemplate",
+        "Badge",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "K1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "name": "First registration",
+      "group": "K",
+      "emotion": "hopeful → validated",
+      "entry": "registration",
+      "exits": "participants",
+      "why": "Signal that the event is gaining traction.",
+      "components": [
+        "CelebrationTemplate",
+        "StatCard"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "K2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "name": "Capacity milestone",
+      "group": "K",
+      "emotion": "progressing → motivated",
+      "entry": "dashboard",
+      "exits": "event analytics",
+      "why": "Recognize meaningful attendance milestones.",
+      "components": [
+        "Badge",
+        "Progress",
+        "Toast"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-10",
+      "subScreens": [
+        {
+          "id": "K3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "name": "Weekly digest",
+      "group": "K",
+      "emotion": "busy → informed",
+      "entry": "email",
+      "exits": "dashboard",
+      "why": "Summarize progress and next actions.",
+      "components": [
+        "EmailTemplate",
+        "StatCard",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-11",
+      "subScreens": [
+        {
+          "id": "K4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "K4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "name": "Notification inbox",
+      "group": "L",
+      "emotion": "unaware → caught up",
+      "entry": "/notifications",
+      "exits": "target",
+      "why": "Group unread and historical notifications.",
+      "components": [
+        "NotificationRow",
+        "Tabs",
+        "Badge"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-11",
+      "subScreens": [
+        {
+          "id": "L1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "name": "Registration alert",
+      "group": "L",
+      "emotion": "unaware → delighted",
+      "entry": "email",
+      "exits": "participant detail",
+      "why": "Notify organizers of new participants.",
+      "components": [
+        "EmailTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "L2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "Abandoned registration resume",
+      "group": "L",
+      "emotion": "interrupted → returning",
+      "entry": "email",
+      "exits": "registration",
+      "why": "Help guests finish an incomplete registration.",
+      "components": [
+        "EmailTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-11",
+      "subScreens": [
+        {
+          "id": "L3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "L3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "name": "Portfolio insights",
+      "group": "M",
+      "emotion": "aware → analytical",
+      "entry": "/analytics",
+      "exits": "event analytics",
+      "why": "Understand performance across events.",
+      "components": [
+        "StatCard",
+        "BarChart",
+        "Progress"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "M1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Registration trend",
+      "group": "M",
+      "emotion": "analytical → insightful",
+      "entry": "/analytics",
+      "exits": "date range",
+      "why": "Inspect changes over time.",
+      "components": [
+        "LineChart",
+        "DateRangePicker"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "M2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Acquisition channels",
+      "group": "M",
+      "emotion": "insightful → strategic",
+      "entry": "/analytics",
+      "exits": "share tools",
+      "why": "Show which channels drive registrations.",
+      "components": [
+        "BarChart",
+        "DefinitionList"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "M3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Participant answers",
+      "group": "M",
+      "emotion": "curious → informed",
+      "entry": "participant detail",
+      "exits": "export",
+      "why": "Read every submitted answer in context.",
+      "components": [
+        "DefinitionList",
+        "DataTable"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "M4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "M4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "O1",
+      "name": "Contact support",
+      "group": "O",
+      "emotion": "blocked → supported",
+      "entry": "/help",
+      "exits": "confirmation",
+      "why": "Send a detailed support request.",
+      "components": [
+        "Modal",
+        "Field",
+        "Textarea",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "O1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "name": "Support ticket status",
+      "group": "O",
+      "emotion": "waiting → informed",
+      "entry": "email",
+      "exits": "ticket detail",
+      "why": "Track a support request.",
+      "components": [
+        "Timeline",
+        "Badge"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-12",
+      "subScreens": [
+        {
+          "id": "O2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "name": "Terms acceptance",
+      "group": "O",
+      "emotion": "uncertain → informed",
+      "entry": "signup",
+      "exits": "signup",
+      "why": "Present legal terms before commitment.",
+      "components": [
+        "Modal",
+        "ScrollArea",
+        "Checkbox"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "O3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "name": "Privacy controls",
+      "group": "O",
+      "emotion": "concerned → in control",
+      "entry": "/settings/privacy",
+      "exits": "/settings",
+      "why": "Explain data use and participant privacy.",
+      "components": [
+        "SettingsRow",
+        "Switch",
+        "Accordion"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-09",
+      "subScreens": [
+        {
+          "id": "O4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "O4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Mobile workspace",
+      "group": "P",
+      "emotion": "desktop → portable",
+      "entry": "mobile",
+      "exits": "all tabs",
+      "why": "Adapt navigation and density for small screens.",
+      "components": [
+        "WorkspaceShell",
+        "Drawer",
+        "Card"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "P1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Tablet master-detail",
+      "group": "P",
+      "emotion": "portable → efficient",
+      "entry": "tablet",
+      "exits": "detail",
+      "why": "Use space for side-by-side management.",
+      "components": [
+        "MasterDetail",
+        "DataTable",
+        "Card"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "P2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Large-text mode",
+      "group": "P",
+      "emotion": "standard → accessible",
+      "entry": "accessibility setting",
+      "exits": "all screens",
+      "why": "Keep critical actions usable at 200% text.",
+      "components": [
+        "All primitives",
+        "ResponsiveStack"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "P3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "RTL layout",
+      "group": "P",
+      "emotion": "LTR → mirrored",
+      "entry": "language setting",
+      "exits": "all screens",
+      "why": "Mirror navigation and layout without breaking data.",
+      "components": [
+        "All primitives",
+        "LogicalProperties"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-13",
+      "subScreens": [
+        {
+          "id": "P4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "P4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q1",
+      "name": "Full-screen offline",
+      "group": "Q",
+      "emotion": "confused → informed",
+      "entry": "network loss",
+      "exits": "retry",
+      "why": "Explain offline status and preserve drafts.",
+      "components": [
+        "SystemStateTemplate",
+        "Button",
+        "Alert"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "name": "Server maintenance",
+      "group": "Q",
+      "emotion": "blocked → patient",
+      "entry": "503",
+      "exits": "retry",
+      "why": "Explain temporary unavailability.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "name": "404 not found",
+      "group": "Q",
+      "emotion": "lost → recovered",
+      "entry": "invalid URL",
+      "exits": "/dashboard",
+      "why": "Provide a clear route back.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "name": "Permission denied",
+      "group": "Q",
+      "emotion": "blocked → informed",
+      "entry": "403",
+      "exits": "/dashboard",
+      "why": "Explain insufficient permissions.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "name": "Storage full",
+      "group": "Q",
+      "emotion": "concerned → safe",
+      "entry": "upload error",
+      "exits": "manage files",
+      "why": "Explain storage limits and recovery.",
+      "components": [
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-14",
+      "subScreens": [
+        {
+          "id": "Q5.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q5.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q5.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q5.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q5.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q5.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "name": "Low battery mode",
+      "group": "Q",
+      "emotion": "normal → conserved",
+      "entry": "device setting",
+      "exits": "all screens",
+      "why": "Reduce effects while preserving function.",
+      "components": [
+        "PerformanceTier",
+        "StaticLuxury"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-14",
+      "subScreens": [
+        {
+          "id": "Q6.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q6.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q6.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q6.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q6.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q6.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "name": "Slow network",
+      "group": "Q",
+      "emotion": "waiting → informed",
+      "entry": "network throttle",
+      "exits": "retry",
+      "why": "Show honest progress and preserve input.",
+      "components": [
+        "Banner",
+        "Progress",
+        "Skeleton"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q7.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q7.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q7.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q7.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q7.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q7.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "name": "Force update",
+      "group": "Q",
+      "emotion": "outdated → current",
+      "entry": "version gate",
+      "exits": "store",
+      "why": "Require a safe supported app version.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-14",
+      "subScreens": [
+        {
+          "id": "Q8.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q8.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q8.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q8.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q8.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q8.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "name": "Region restricted",
+      "group": "Q",
+      "emotion": "blocked → informed",
+      "entry": "geo restriction",
+      "exits": "support",
+      "why": "Explain region availability.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-14",
+      "subScreens": [
+        {
+          "id": "Q9.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q9.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q9.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q9.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q9.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q9.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "name": "Account suspended",
+      "group": "Q",
+      "emotion": "blocked → supported",
+      "entry": "admin action",
+      "exits": "/help",
+      "why": "Explain tenant suspension and appeal path.",
+      "components": [
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "high",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q10.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q10.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q10.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q10.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q10.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q10.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "name": "Draft recovery",
+      "group": "Q",
+      "emotion": "interrupted → relieved",
+      "entry": "app restart",
+      "exits": "draft",
+      "why": "Restore unsaved work after interruption.",
+      "components": [
+        "Banner",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q11.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q11.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q11.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q11.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q11.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q11.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "name": "Rate limited",
+      "group": "Q",
+      "emotion": "blocked → patient",
+      "entry": "429",
+      "exits": "retry",
+      "why": "Explain request limits and retry timing.",
+      "components": [
+        "Alert",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "Q12.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q12.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q12.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q12.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q12.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q12.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "name": "Feature flag off",
+      "group": "Q",
+      "emotion": "expecting → informed",
+      "entry": "flag",
+      "exits": "fallback",
+      "why": "Explain unavailable features without dead ends.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-14",
+      "subScreens": [
+        {
+          "id": "Q13.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q13.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q13.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q13.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q13.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q13.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "name": "Crash recovery",
+      "group": "Q",
+      "emotion": "failed → relieved",
+      "entry": "restart",
+      "exits": "restored state",
+      "why": "Restore the last safe application state.",
+      "components": [
+        "SystemStateTemplate",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-14",
+      "subScreens": [
+        {
+          "id": "Q14.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q14.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q14.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q14.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q14.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "Q14.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "name": "Luxury splash",
+      "group": "T",
+      "emotion": "anticipating → immersed",
+      "entry": "cold start",
+      "exits": "/login",
+      "why": "Create a calm cinematic entrance.",
+      "components": [
+        "BrandMark",
+        "DisplayTitle",
+        "AmbientGlow"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "T1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Editorial event hero",
+      "group": "T",
+      "emotion": "curious → captivated",
+      "entry": "public page",
+      "exits": "about",
+      "why": "Make the event feel like an editorial story.",
+      "components": [
+        "PublicHero",
+        "DisplayTitle",
+        "Badge"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "T2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "Confirmation seal",
+      "group": "T",
+      "emotion": "waiting → celebrated",
+      "entry": "registration",
+      "exits": "ticket",
+      "why": "Turn confirmation into a memorable ritual.",
+      "components": [
+        "Seal",
+        "TicketStub",
+        "QRCode"
+      ],
+      "roles": "guest",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "T3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "Sign-out farewell",
+      "group": "T",
+      "emotion": "leaving → respected",
+      "entry": "logout",
+      "exits": "/login",
+      "why": "End the session gracefully without guilt.",
+      "components": [
+        "Modal",
+        "DisplayTitle",
+        "Button"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "T4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "T4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "name": "Shared hero transition",
+      "group": "V",
+      "emotion": "browsing → focused",
+      "entry": "event card",
+      "exits": "event overview",
+      "why": "Preserve spatial context between list and detail.",
+      "components": [
+        "MotionPrimitive",
+        "EventCard"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "V1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "Curtain auth transition",
+      "group": "V",
+      "emotion": "guest → member",
+      "entry": "login",
+      "exits": "dashboard",
+      "why": "Mark the transition into the workspace.",
+      "components": [
+        "MotionPrimitive",
+        "AuthTemplate"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "V2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "Modal depth transition",
+      "group": "V",
+      "emotion": "focused → sheltered",
+      "entry": "modal open",
+      "exits": "modal close",
+      "why": "Separate temporary tasks from the page.",
+      "components": [
+        "MotionPrimitive",
+        "Modal"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "V3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "name": "Sheet expansion",
+      "group": "V",
+      "emotion": "compact → detailed",
+      "entry": "drawer",
+      "exits": "fullscreen",
+      "why": "Expand contextual work without losing origin.",
+      "components": [
+        "MotionPrimitive",
+        "Drawer"
+      ],
+      "roles": "organizer",
+      "risk": "low",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "V4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "V4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "name": "AI event copy assistant",
+      "group": "R",
+      "emotion": "blank page → inspired",
+      "entry": "future",
+      "exits": "event builder",
+      "why": "Generate editable draft copy with approval.",
+      "components": [
+        "AgentOrb",
+        "PromptBar",
+        "ApprovalSheet"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "",
+      "subScreens": [
+        {
+          "id": "R1.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R1.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R1.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R1.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R1.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R1.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Smart schedule builder",
+      "group": "R",
+      "emotion": "planning → organized",
+      "entry": "future",
+      "exits": "schedule",
+      "why": "Suggest a balanced event schedule.",
+      "components": [
+        "AgentOrb",
+        "PlanStepCard"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-02",
+      "subScreens": [
+        {
+          "id": "R2.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R2.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R2.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R2.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R2.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R2.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Team roles",
+      "group": "R",
+      "emotion": "solo → collaborative",
+      "entry": "future",
+      "exits": "settings",
+      "why": "Invite teammates with scoped permissions.",
+      "components": [
+        "MemberTable",
+        "RolePicker"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-15",
+      "subScreens": [
+        {
+          "id": "R3.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R3.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R3.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R3.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R3.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R3.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Native mobile app",
+      "group": "R",
+      "emotion": "web → native",
+      "entry": "future",
+      "exits": "app store",
+      "why": "Bring the workspace to iOS and Android.",
+      "components": [
+        "NativeShell",
+        "TabBar"
+      ],
+      "roles": "organizer",
+      "risk": "medium",
+      "future": "F-16",
+      "subScreens": [
+        {
+          "id": "R4.1",
+          "name": "Contextual action menu",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R4.2",
+          "name": "Confirmation dialog",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R4.3",
+          "name": "Loading skeleton",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R4.4",
+          "name": "Error and retry state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R4.5",
+          "name": "Empty state",
+          "reason": "Required contextual surface or resilience state."
+        },
+        {
+          "id": "R4.6",
+          "name": "Success toast",
+          "reason": "Required contextual surface or resilience state."
+        }
+      ]
+    }
+  ],
+  "futureSlots": [
+    {
+      "id": "F-01",
+      "horizon": "NEXT",
+      "feature": "AI event copy assistant",
+      "parent": "Landing builder",
+      "entry": "Write with Gatherly",
+      "data": "Event brief and tone",
+      "metric": "Time to first published page"
+    },
+    {
+      "id": "F-02",
+      "horizon": "NEXT",
+      "feature": "Smart schedule builder",
+      "parent": "Schedule section",
+      "entry": "Suggest schedule",
+      "data": "Session list and constraints",
+      "metric": "Schedule completion rate"
+    },
+    {
+      "id": "F-03",
+      "horizon": "NEXT",
+      "feature": "Native share sheet",
+      "parent": "Public event",
+      "entry": "Share",
+      "data": "Public URL and preview image",
+      "metric": "Registrations per share"
+    },
+    {
+      "id": "F-04",
+      "horizon": "NEXT",
+      "feature": "Duplicate and archive",
+      "parent": "Events list",
+      "entry": "Event menu",
+      "data": "Event structure",
+      "metric": "Events created per organizer"
+    },
+    {
+      "id": "F-05",
+      "horizon": "LATER",
+      "feature": "Public report form",
+      "parent": "Public event",
+      "entry": "Report",
+      "data": "Reason and evidence",
+      "metric": "Report resolution time"
+    },
+    {
+      "id": "F-06",
+      "horizon": "LATER",
+      "feature": "Organization profile",
+      "parent": "Public event",
+      "entry": "Organizer link",
+      "data": "Public organization details",
+      "metric": "Profile-to-registration conversion"
+    },
+    {
+      "id": "F-07",
+      "horizon": "LATER",
+      "feature": "Billing portal",
+      "parent": "Settings",
+      "entry": "Manage plan",
+      "data": "Subscription and invoices",
+      "metric": "Upgrade conversion"
+    },
+    {
+      "id": "F-08",
+      "horizon": "NEXT",
+      "feature": "Security center",
+      "parent": "Settings",
+      "entry": "Security",
+      "data": "Sessions and auth events",
+      "metric": "Session revocation rate"
+    },
+    {
+      "id": "F-09",
+      "horizon": "LATER",
+      "feature": "Privacy and data controls",
+      "parent": "Settings",
+      "entry": "Privacy",
+      "data": "Consent and retention",
+      "metric": "Data request completion"
+    },
+    {
+      "id": "F-10",
+      "horizon": "LATER",
+      "feature": "Milestone celebrations",
+      "parent": "Dashboard",
+      "entry": "Capacity milestone",
+      "data": "Registration milestones",
+      "metric": "Organizer retention"
+    },
+    {
+      "id": "F-11",
+      "horizon": "NEXT",
+      "feature": "Notification center",
+      "parent": "Header",
+      "entry": "Inbox",
+      "data": "Notification events",
+      "metric": "Notification engagement"
+    },
+    {
+      "id": "F-12",
+      "horizon": "LATER",
+      "feature": "Support tickets",
+      "parent": "Help",
+      "entry": "Contact support",
+      "data": "Request and responses",
+      "metric": "Time to resolution"
+    },
+    {
+      "id": "F-13",
+      "horizon": "LATER",
+      "feature": "Localization and RTL",
+      "parent": "Workspace",
+      "entry": "Language",
+      "data": "Locale resources",
+      "metric": "International activation"
+    },
+    {
+      "id": "F-14",
+      "horizon": "LATER",
+      "feature": "Resilience controls",
+      "parent": "System",
+      "entry": "Diagnostics",
+      "data": "Performance and recovery state",
+      "metric": "Crash-free sessions"
+    },
+    {
+      "id": "F-15",
+      "horizon": "LATER",
+      "feature": "Team roles",
+      "parent": "Settings",
+      "entry": "Invite teammate",
+      "data": "Member and role",
+      "metric": "Teams per organization"
+    },
+    {
+      "id": "F-16",
+      "horizon": "LATER",
+      "feature": "Native mobile app",
+      "parent": "Workspace",
+      "entry": "Download app",
+      "data": "Shared API",
+      "metric": "Mobile weekly active organizers"
+    }
+  ]
+}

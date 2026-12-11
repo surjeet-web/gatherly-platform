@@ -1,0 +1,54 @@
+name: Gatherly CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # lint = strict typecheck + design audit (single entrypoint, no duplicates)
+      - run: npm run lint
+      - run: npm test
+      # Generated catalog must be fresh: regenerate and fail on any drift.
+      - name: Verify generated catalog is fresh
+        run: |
+          python3 scripts/generate_catalog.py
+          git diff --exit-code design-system/screen-catalog.json
+      - run: npx prisma generate
+      - run: DATABASE_URL=file:./ci.db SESSION_SECRET=ci-secret-ci-secret-ci-secret-123456 npx prisma migrate deploy
+      - run: DATABASE_URL=file:./ci.db SESSION_SECRET=ci-secret-ci-secret-ci-secret-123456 npm run db:seed
+      - run: DATABASE_URL=file:./ci.db SESSION_SECRET=ci-secret-ci-secret-ci-secret-123456 SITE_URL=http://localhost:3000 npm run build
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run audit:ci
+      - name: Check for committed secrets
+        run: |
+          if grep -R -n -E '(SESSION_SECRET=[0-9a-f]{32,}|RESEND_API_KEY=re_[A-Za-z0-9]{20,})' --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.github --exclude='*.example' --exclude='package-lock.json' .; then exit 1; fi
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

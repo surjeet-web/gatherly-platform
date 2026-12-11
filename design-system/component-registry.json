@@ -1,0 +1,1242 @@
+[
+  {
+    "name": "BrandMark",
+    "category": "brand",
+    "role": "wordmark",
+    "anatomy": [
+      "icon + wordmark"
+    ],
+    "variants": [
+      "default",
+      "inverse",
+      "compact"
+    ],
+    "rule": "The mark is decorative; the adjacent product name remains readable.",
+    "exampleScreen": "A1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/brandmark.tsx"
+  },
+  {
+    "name": "Button",
+    "category": "action",
+    "role": "button",
+    "anatomy": [
+      "label + optional icon"
+    ],
+    "variants": [
+      "primary",
+      "secondary",
+      "ghost",
+      "danger",
+      "lime",
+      "dark"
+    ],
+    "rule": "The verb names the outcome. Destructive actions never use the primary lime style.",
+    "exampleScreen": "A3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/button.tsx"
+  },
+  {
+    "name": "IconButton",
+    "category": "action",
+    "role": "button",
+    "anatomy": [
+      "icon only"
+    ],
+    "variants": [
+      "default",
+      "danger"
+    ],
+    "rule": "Accessible name is mandatory; tooltips do not replace labels.",
+    "exampleScreen": "D2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/iconbutton.tsx"
+  },
+  {
+    "name": "Card",
+    "category": "container",
+    "role": "region",
+    "anatomy": [
+      "header",
+      "body",
+      "footer"
+    ],
+    "variants": [
+      "default",
+      "elevated",
+      "interactive"
+    ],
+    "rule": "Cards group a single decision or subject; avoid nested interactive cards.",
+    "exampleScreen": "C1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/card.tsx"
+  },
+  {
+    "name": "Badge",
+    "category": "status",
+    "role": "status",
+    "anatomy": [
+      "label"
+    ],
+    "variants": [
+      "neutral",
+      "purple",
+      "green",
+      "amber",
+      "red",
+      "dark"
+    ],
+    "rule": "Color never carries meaning alone; include text.",
+    "exampleScreen": "C2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/badge.tsx"
+  },
+  {
+    "name": "Avatar",
+    "category": "identity",
+    "role": "image",
+    "anatomy": [
+      "initials or image"
+    ],
+    "variants": [
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "rule": "Initials provide a stable fallback when media fails.",
+    "exampleScreen": "C3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/avatar.tsx"
+  },
+  {
+    "name": "Input",
+    "category": "input",
+    "role": "textbox",
+    "anatomy": [
+      "label",
+      "control",
+      "hint",
+      "error"
+    ],
+    "variants": [
+      "default",
+      "invalid",
+      "disabled"
+    ],
+    "rule": "The label is visible; placeholder is never the only label.",
+    "exampleScreen": "A3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/input.tsx"
+  },
+  {
+    "name": "Textarea",
+    "category": "input",
+    "role": "textbox",
+    "anatomy": [
+      "label",
+      "control",
+      "hint",
+      "error"
+    ],
+    "variants": [
+      "default",
+      "invalid",
+      "disabled"
+    ],
+    "rule": "Long copy accepts line breaks and grows within a bounded height.",
+    "exampleScreen": "F2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/textarea.tsx"
+  },
+  {
+    "name": "Select",
+    "category": "input",
+    "role": "combobox",
+    "anatomy": [
+      "label",
+      "control",
+      "options"
+    ],
+    "variants": [
+      "default",
+      "invalid",
+      "disabled"
+    ],
+    "rule": "Native select preserves platform accessibility and mobile behavior.",
+    "exampleScreen": "F4",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/select.tsx"
+  },
+  {
+    "name": "Field",
+    "category": "input",
+    "role": "group",
+    "anatomy": [
+      "label",
+      "control",
+      "hint",
+      "error"
+    ],
+    "variants": [
+      "default",
+      "required"
+    ],
+    "rule": "Errors use aria-describedby and appear beside the relevant control.",
+    "exampleScreen": "A3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/field.tsx"
+  },
+  {
+    "name": "Switch",
+    "category": "input",
+    "role": "switch",
+    "anatomy": [
+      "track",
+      "thumb",
+      "label"
+    ],
+    "variants": [
+      "on",
+      "off",
+      "disabled"
+    ],
+    "rule": "The visible state and aria-checked must stay synchronized.",
+    "exampleScreen": "H2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/switch.tsx"
+  },
+  {
+    "name": "Checkbox",
+    "category": "input",
+    "role": "checkbox",
+    "anatomy": [
+      "box",
+      "label"
+    ],
+    "variants": [
+      "checked",
+      "unchecked",
+      "mixed",
+      "disabled"
+    ],
+    "rule": "The entire label area is clickable without nesting another control.",
+    "exampleScreen": "A3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/checkbox.tsx"
+  },
+  {
+    "name": "Divider",
+    "category": "layout",
+    "role": "separator",
+    "anatomy": [
+      "line"
+    ],
+    "variants": [
+      "horizontal"
+    ],
+    "rule": "Separators clarify grouping but never replace headings.",
+    "exampleScreen": "C1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/divider.tsx"
+  },
+  {
+    "name": "Progress",
+    "category": "status",
+    "role": "progressbar",
+    "anatomy": [
+      "track",
+      "fill",
+      "value"
+    ],
+    "variants": [
+      "determinate",
+      "indeterminate"
+    ],
+    "rule": "Include a text value because color and width alone are insufficient.",
+    "exampleScreen": "D1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/progress.tsx"
+  },
+  {
+    "name": "Modal",
+    "category": "overlay",
+    "role": "dialog",
+    "anatomy": [
+      "header",
+      "body",
+      "footer"
+    ],
+    "variants": [
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "rule": "Focus enters the dialog, is trapped, and returns to the trigger.",
+    "exampleScreen": "J1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/modal.tsx"
+  },
+  {
+    "name": "ConfirmDialog",
+    "category": "overlay",
+    "role": "alertdialog",
+    "anatomy": [
+      "title",
+      "consequence",
+      "actions"
+    ],
+    "variants": [
+      "default",
+      "destructive"
+    ],
+    "rule": "The confirm label names the consequence, not merely OK.",
+    "exampleScreen": "D5",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/confirmdialog.tsx"
+  },
+  {
+    "name": "Drawer",
+    "category": "overlay",
+    "role": "complementary",
+    "anatomy": [
+      "header",
+      "body"
+    ],
+    "variants": [
+      "left",
+      "right"
+    ],
+    "rule": "Escape closes; focus and scroll are restored to the underlying page.",
+    "exampleScreen": "C7",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/drawer.tsx"
+  },
+  {
+    "name": "Toast",
+    "category": "feedback",
+    "role": "status",
+    "anatomy": [
+      "icon",
+      "message",
+      "action"
+    ],
+    "variants": [
+      "success",
+      "error",
+      "info"
+    ],
+    "rule": "Announce politely; errors use assertive status when action is needed.",
+    "exampleScreen": "J6",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/toast.tsx"
+  },
+  {
+    "name": "Alert",
+    "category": "feedback",
+    "role": "alert",
+    "anatomy": [
+      "icon",
+      "title",
+      "body",
+      "action"
+    ],
+    "variants": [
+      "info",
+      "success",
+      "warning",
+      "error"
+    ],
+    "rule": "Persistent messages explain consequence and recovery.",
+    "exampleScreen": "B6",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/alert.tsx"
+  },
+  {
+    "name": "EmptyState",
+    "category": "feedback",
+    "role": "region",
+    "anatomy": [
+      "icon",
+      "title",
+      "body",
+      "action"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Empty copy explains why and offers one useful next action.",
+    "exampleScreen": "C2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/emptystate.tsx"
+  },
+  {
+    "name": "ErrorState",
+    "category": "feedback",
+    "role": "region",
+    "anatomy": [
+      "icon",
+      "title",
+      "body",
+      "retry"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Never blame the user or expose internal diagnostics.",
+    "exampleScreen": "Q2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/errorstate.tsx"
+  },
+  {
+    "name": "Skeleton",
+    "category": "feedback",
+    "role": "status",
+    "anatomy": [
+      "shape placeholder"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Match final layout dimensions to prevent content shift.",
+    "exampleScreen": "Q7",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/skeleton.tsx"
+  },
+  {
+    "name": "DataTable",
+    "category": "data",
+    "role": "table",
+    "anatomy": [
+      "columns",
+      "rows",
+      "pagination"
+    ],
+    "variants": [
+      "default",
+      "compact",
+      "empty"
+    ],
+    "rule": "Use semantic table markup; actions remain keyboard accessible.",
+    "exampleScreen": "C3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/datatable.tsx"
+  },
+  {
+    "name": "DefinitionList",
+    "category": "data",
+    "role": "list",
+    "anatomy": [
+      "term",
+      "value pairs"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Values wrap without breaking IDs or email addresses.",
+    "exampleScreen": "M4",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/definitionlist.tsx"
+  },
+  {
+    "name": "StatCard",
+    "category": "data",
+    "role": "region",
+    "anatomy": [
+      "label",
+      "value",
+      "caption",
+      "trend"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "One metric per card; caption defines scope and time window.",
+    "exampleScreen": "C1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/statcard.tsx"
+  },
+  {
+    "name": "Tabs",
+    "category": "navigation",
+    "role": "tablist",
+    "anatomy": [
+      "tab list",
+      "panels"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Arrow-key navigation follows the ARIA tabs pattern.",
+    "exampleScreen": "C2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/tabs.tsx"
+  },
+  {
+    "name": "Breadcrumbs",
+    "category": "navigation",
+    "role": "navigation",
+    "anatomy": [
+      "ancestor links",
+      "current"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Current page is not a link; ancestors use real routes.",
+    "exampleScreen": "D1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/breadcrumbs.tsx"
+  },
+  {
+    "name": "PageHeader",
+    "category": "navigation",
+    "role": "heading",
+    "anatomy": [
+      "eyebrow",
+      "title",
+      "description",
+      "actions"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "One H1 per page; actions remain available at narrow widths.",
+    "exampleScreen": "C1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/pageheader.tsx"
+  },
+  {
+    "name": "Pagination",
+    "category": "navigation",
+    "role": "navigation",
+    "anatomy": [
+      "previous",
+      "pages",
+      "next"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Current page uses aria-current and adjacent controls have labels.",
+    "exampleScreen": "C3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/pagination.tsx"
+  },
+  {
+    "name": "WorkspaceShell",
+    "category": "layout",
+    "role": "landmark",
+    "anatomy": [
+      "sidebar",
+      "topbar",
+      "content"
+    ],
+    "variants": [
+      "desktop",
+      "tablet",
+      "mobile"
+    ],
+    "rule": "Skip link bypasses repeated navigation; mobile drawer traps focus.",
+    "exampleScreen": "C1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/workspaceshell.tsx"
+  },
+  {
+    "name": "PublicHeader",
+    "category": "layout",
+    "role": "banner",
+    "anatomy": [
+      "brand",
+      "navigation",
+      "action"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Public navigation never exposes organizer-only controls.",
+    "exampleScreen": "D7",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/publicheader.tsx"
+  },
+  {
+    "name": "PublicFooter",
+    "category": "layout",
+    "role": "contentinfo",
+    "anatomy": [
+      "links",
+      "contact"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Contact and legal information remain available without scrolling traps.",
+    "exampleScreen": "D7",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/publicfooter.tsx"
+  },
+  {
+    "name": "EventCard",
+    "category": "domain",
+    "role": "article",
+    "anatomy": [
+      "cover",
+      "date",
+      "status",
+      "metrics",
+      "action"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "The whole card links to a single destination without nested links.",
+    "exampleScreen": "C2",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/eventcard.tsx"
+  },
+  {
+    "name": "EventShell",
+    "category": "domain",
+    "role": "region",
+    "anatomy": [
+      "hero",
+      "tabs",
+      "content"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "The current tab is reflected in the URL and aria-selected state.",
+    "exampleScreen": "D1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/eventshell.tsx"
+  },
+  {
+    "name": "SectionList",
+    "category": "builder",
+    "role": "list",
+    "anatomy": [
+      "ordered section rows"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Up/down controls are labeled by section and direction.",
+    "exampleScreen": "F6",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/sectionlist.tsx"
+  },
+  {
+    "name": "LivePreview",
+    "category": "builder",
+    "role": "region",
+    "anatomy": [
+      "preview frame",
+      "device label"
+    ],
+    "variants": [
+      "desktop",
+      "mobile"
+    ],
+    "rule": "Preview is labeled as non-interactive unless controls are wired.",
+    "exampleScreen": "F6",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/livepreview.tsx"
+  },
+  {
+    "name": "FieldBuilderList",
+    "category": "builder",
+    "role": "list",
+    "anatomy": [
+      "field rows",
+      "controls"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Changing field type never silently discards existing answers.",
+    "exampleScreen": "F10",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/fieldbuilderlist.tsx"
+  },
+  {
+    "name": "TicketChoice",
+    "category": "registration",
+    "role": "radiogroup",
+    "anatomy": [
+      "ticket details",
+      "radio"
+    ],
+    "variants": [
+      "default",
+      "sold out",
+      "selected"
+    ],
+    "rule": "Sold-out options are disabled with a visible reason.",
+    "exampleScreen": "G1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/ticketchoice.tsx"
+  },
+  {
+    "name": "RegisterCard",
+    "category": "registration",
+    "role": "region",
+    "anatomy": [
+      "summary",
+      "ticket list",
+      "action"
+    ],
+    "variants": [
+      "open",
+      "closed"
+    ],
+    "rule": "The primary action reflects capacity and registration window state.",
+    "exampleScreen": "D7",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/registercard.tsx"
+  },
+  {
+    "name": "RegistrationForm",
+    "category": "registration",
+    "role": "form",
+    "anatomy": [
+      "dynamic fields",
+      "consent",
+      "submit"
+    ],
+    "variants": [
+      "default",
+      "invalid",
+      "submitting"
+    ],
+    "rule": "Server and browser validation use identical field rules.",
+    "exampleScreen": "G1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/registrationform.tsx"
+  },
+  {
+    "name": "TicketStub",
+    "category": "registration",
+    "role": "article",
+    "anatomy": [
+      "event",
+      "attendee",
+      "ID",
+      "QR"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "The QR has a textual fallback and the registration ID is readable.",
+    "exampleScreen": "G4",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/ticketstub.tsx"
+  },
+  {
+    "name": "QRCode",
+    "category": "registration",
+    "role": "img",
+    "anatomy": [
+      "code image",
+      "fallback"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "The payload is opaque; personal data is not embedded.",
+    "exampleScreen": "G4",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/qrcode.tsx"
+  },
+  {
+    "name": "ActivityList",
+    "category": "domain",
+    "role": "list",
+    "anatomy": [
+      "avatar",
+      "title",
+      "metadata"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Newest activity appears first and timestamps have accessible labels.",
+    "exampleScreen": "C1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/activitylist.tsx"
+  },
+  {
+    "name": "BarChart",
+    "category": "data",
+    "role": "img",
+    "anatomy": [
+      "axes",
+      "bars",
+      "labels"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Provide a table or text summary of the chart values.",
+    "exampleScreen": "C4",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/barchart.tsx"
+  },
+  {
+    "name": "Timeline",
+    "category": "domain",
+    "role": "list",
+    "anatomy": [
+      "time",
+      "title",
+      "description"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Times are text, not only positioned graphics.",
+    "exampleScreen": "D8",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/timeline.tsx"
+  },
+  {
+    "name": "Accordion",
+    "category": "navigation",
+    "role": "region",
+    "anatomy": [
+      "summary",
+      "panel"
+    ],
+    "variants": [
+      "single",
+      "multiple"
+    ],
+    "rule": "Expanded state is announced; content remains in the accessibility tree.",
+    "exampleScreen": "D12",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/accordion.tsx"
+  },
+  {
+    "name": "UploadZone",
+    "category": "input",
+    "role": "group",
+    "anatomy": [
+      "drop area",
+      "file input",
+      "progress"
+    ],
+    "variants": [
+      "empty",
+      "uploading",
+      "success",
+      "error"
+    ],
+    "rule": "Keyboard activation opens the file picker; accepted types are documented.",
+    "exampleScreen": "F3",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/uploadzone.tsx"
+  },
+  {
+    "name": "CoachMark",
+    "category": "guidance",
+    "role": "dialog",
+    "anatomy": [
+      "anchor",
+      "copy",
+      "controls"
+    ],
+    "variants": [
+      "default"
+    ],
+    "rule": "Guidance is dismissible and never blocks the underlying task.",
+    "exampleScreen": "J8",
+    "provenance": "SHARED",
+    "status": "FUTURE",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/coachmark.tsx"
+  },
+  {
+    "name": "AgentOrb",
+    "category": "future",
+    "role": "status",
+    "anatomy": [
+      "orb",
+      "activity label"
+    ],
+    "variants": [
+      "idle",
+      "thinking",
+      "waiting approval"
+    ],
+    "rule": "Future-only component; never implies autonomous action without consent.",
+    "exampleScreen": "R1",
+    "provenance": "SHARED",
+    "status": "FUTURE",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/agentorb.tsx"
+  },
+  {
+    "name": "MotionPrimitive",
+    "category": "motion",
+    "role": "generic",
+    "anatomy": [
+      "motion wrapper"
+    ],
+    "variants": [
+      "reveal",
+      "seal",
+      "curtain"
+    ],
+    "rule": "All variants provide an immediate reduced-motion fallback.",
+    "exampleScreen": "V1",
+    "provenance": "SHARED",
+    "status": "IMPLEMENTED",
+    "tokens": [
+      "color.accent",
+      "space.4",
+      "radius.lg",
+      "motion.reveal"
+    ],
+    "file": "src/components/**/motionprimitive.tsx"
+  }
+]

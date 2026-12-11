@@ -1,0 +1,26 @@
+node_modules
+.next
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.test
+*.db
+*.tsbuildinfo
+coverage
+playwright-report
+test-results
+core
+.DS_Store
+*.log
+data
+
+.open-next
+.wrangler
+.dev.vars
+
+# Generated design specs (run: npm run design:generate)
+docs/SCREEN-SPECS.md
+docs/COMPONENT-SPECS.md
+design-system/component-contracts.json

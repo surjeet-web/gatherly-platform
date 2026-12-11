@@ -1,0 +1,294 @@
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+    :root {
+      --eco-green: #429937;
+      --eco-green-dark: #2c6e24;
+      --eco-green-light: #e9f5e6;
+      --eco-sage: #f1f7ef;
+      --eco-cream: #fefdf8;
+      --eco-ink: #1e2f23;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--eco-ink);
+      background-color: #ffffff;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #62bd54, #2f7d27, #84cc16);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* SECTION 1: EXPANSIVE PARALLAX HERO + 3D FLIP PORTAL */
+    .hero-stage {
+      position: relative;
+      overflow: hidden;
+      min-height: 840px;
+      background: #e7f3dc;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -5%;
+      background-size: cover;
+      background-position: center 42%;
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 40, 20, 0.38) 0%, rgba(18, 46, 22, 0.24) 48%, rgba(16, 40, 20, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(-10%); }
+      50% { transform: translateX(12%); }
+    }
+    @keyframes cloudDriftReverse {
+      0%, 100% { transform: translateX(10%); }
+      50% { transform: translateX(-10%); }
+    }
+    .cloud-float-1 { animation: cloudDrift 28s ease-in-out infinite; }
+    .cloud-float-2 { animation: cloudDriftReverse 34s ease-in-out infinite; }
+
+    @keyframes birdFly {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(28px, -12px) scale(1.04); }
+      50% { transform: translate(58px, -4px) scale(0.98); }
+      75% { transform: translate(26px, 8px) scale(1.02); }
+    }
+    .bird-glide { animation: birdFly 14s ease-in-out infinite; }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-badge { animation: floatBadge 3.8s ease-in-out infinite; }
+
+    /* 3D Flip Login & Digital Pass */
+    .flip-scene { perspective: 1400px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-face-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+
+    .btn-shimmer { position: relative; overflow: hidden; }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+    }
+    .btn-shimmer:hover::after { left: 140%; }
+
+    .holo-sheen {
+      background: linear-gradient(135deg, #276e20 0%, #449e38 48%, #1e5922 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-sheen::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, 0.14) 60deg, transparent 120deg);
+      animation: holoSpin 9s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes holoSpin { to { transform: rotate(360deg); } }
+
+    /* SECTION 2 & 3: 3D LIFT CARDS & PILLAR STUDIO */
+    .notice-card, .pillar-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    }
+    .notice-card:hover, .pillar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 38px -14px rgba(34, 88, 30, 0.16);
+      border-color: #9ad18e;
+    }
+
+    /* SECTION 4: SCHEDULE KINETIC TIMELINE */
+    .schedule-row {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .schedule-row:hover {
+      transform: translateX(6px);
+      border-color: #84c979;
+      box-shadow: 0 12px 26px -12px rgba(34, 88, 30, 0.14);
+    }
+
+    /* SECTION 5: 3D TILT VENUE CARDS */
+    .tilt-stage { perspective: 1000px; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      position: relative;
+      will-change: transform;
+    }
+    .tilt-card .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.42), transparent 62%);
+      z-index: 15;
+    }
+    .tilt-card:hover .card-glare { opacity: 1; }
+    .tilt-card .float-z { transform: translateZ(26px); }
+
+    .mode-pill-track {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ffffff;
+      border: 1px solid #d5e6d1;
+      border-radius: 9999px;
+      padding: 4px;
+      box-shadow: 0 4px 14px rgba(40, 82, 34, 0.06);
+    }
+    .mode-pill-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 9999px;
+      background: var(--eco-green);
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 0;
+    }
+    .mode-pill-track[data-mode="theme"] .mode-pill-thumb { transform: translateX(100%); }
+
+    /* SECTION 6: 2.5D ISOMETRIC MAP & SONAR PINS */
+    .map-sky-section {
+      background: linear-gradient(180deg, #c7eafb 0%, #e4f5fd 38%, #f8fbf2 78%, #fefdf8 100%);
+    }
+    .map-perspective-wrap { perspective: 1200px; }
+    .map-board {
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+    }
+    .map-board.is-3d {
+      transform: rotateX(22deg) scale(0.97);
+      box-shadow: 0 32px 60px -18px rgba(38, 86, 62, 0.32), 0 12px 0 0 #d5e6d5;
+    }
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      z-index: 20;
+    }
+    .map-board.is-3d .map-pin { transform: translate(-50%, -80%) rotateX(-22deg) translateZ(26px); }
+    .map-pin:hover { z-index: 35; }
+    .map-pin.is-dimmed { opacity: 0.26; pointer-events: none; transform: translate(-50%, -50%) scale(0.84); }
+
+    @keyframes sonarPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .pin-sonar::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 2px solid #429937;
+      animation: sonarPulse 2.3s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* SECTION 7: FAQ SPRING ACCORDION */
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.is-open .faq-answer { grid-template-rows: 1fr; }
+    .faq-item.is-open .faq-plus { transform: rotate(45deg); background: #429937; color: #fff; }
+
+    /* SECTION 8: 3D COVERFLOW GALLERY & SWAYING HORIZON */
+    .moment-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, filter 0.35s ease;
+    }
+    .moment-card.is-active {
+      transform: scale(1.04) translateY(-6px);
+      box-shadow: 0 22px 38px -12px rgba(27, 68, 30, 0.25);
+      z-index: 10;
+    }
+    .moment-card:not(.is-active) { transform: scale(0.95); filter: saturate(0.92); }
+    .moment-card:hover { transform: scale(1.04) translateY(-6px); filter: saturate(1.08); }
+
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      35% { transform: translate(-50%, -80%) scale(1.25); opacity: 1; }
+      100% { transform: translate(-50%, -170%) scale(0.9); opacity: 0; }
+    }
+    .heart-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      animation: heartPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 30;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.8deg); }
+    }
+    .sway-slow { transform-origin: bottom center; animation: gentleSway 4.8s ease-in-out infinite; }
+    .sway-fast { transform-origin: bottom center; animation: gentleSway 3.4s ease-in-out infinite reverse; }
+
+    @keyframes leafFall {
+      0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+      15%, 85% { opacity: 0.9; }
+      100% { transform: translate(42px, 68px) rotate(160deg); opacity: 0; }
+    }
+    .leaf-drift { animation: leafFall 7.5s ease-in-out infinite; }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+  

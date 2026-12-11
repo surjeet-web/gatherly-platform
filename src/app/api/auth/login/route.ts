@@ -1,0 +1,9 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/server/prisma";
+import { createSession, verifyPassword } from "@/server/auth";
+import { loginSchema } from "@/server/validation";
+import { clientKey, csrfOriginOK, noStore, rateLimit } from "@/server/security";
+// Verified against when the account does not exist, so unknown emails take
+// the same Argon2 time as real ones (no user-enumeration timing channel).
+const DUMMY_PASSWORD_HASH = "$argon2id$v=19$m=19456,t=2,p=1$ICDObQEFRVSKCU1URAM6wA$niQLr7kGKzCsfIqy44YXnqDTe7eMrzLVm/pfU6XPhI4";
+export async function POST(request: Request) { if (!csrfOriginOK(request)) return noStore(NextResponse.json({ error: "INVALID_ORIGIN" }, { status: 403 })); const limit = await rateLimit(`login:${clientKey(request)}`, 10); if (!limit.success) return noStore(NextResponse.json({ error: "RATE_LIMITED", retryAt: limit.reset }, { status: 429 })); const parsed = loginSchema.safeParse(await request.json().catch(() => null)); if (!parsed.success) return noStore(NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 })); const user = await prisma.user.findUnique({ where: { email: parsed.data.email }, include: { organization: true } }); const passwordOk = await verifyPassword(parsed.data.password, user?.passwordHash ?? DUMMY_PASSWORD_HASH); if (!user || !user.organization.active || !passwordOk) return noStore(NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 })); await createSession(user.id, user.organizationId); try { await prisma.auditLog.create({ data: { organizationId: user.organizationId, actorId: user.id, action: "LOGIN_SUCCEEDED" } }); } catch (error) { console.error("Login audit write failed", error); } return noStore(NextResponse.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role, organization: user.organization } })); }

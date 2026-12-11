@@ -1,0 +1,236 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id          String     @id @default(cuid())
+  name        String
+  email       String     @unique
+  phone       String?
+  description String?
+  logo        String?
+  active      Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  users       User[]
+  events      Event[]
+  sessions    Session[]
+  auditLogs   AuditLog[]
+  landingTemplates LandingTemplate[]
+  formTemplates    FormTemplate[]
+}
+
+model User {
+  id             String       @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  email          String       @unique
+  passwordHash   String
+  role           String       @default("ORGANIZER")
+  emailVerified  DateTime?
+  createdAt      DateTime     @default(now())
+  sessions       Session[]
+  passwordResets PasswordResetToken[]
+
+  @@index([organizationId])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Session {
+  id             String       @id @default(cuid())
+  tokenHash      String       @unique
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  expiresAt      DateTime
+  createdAt      DateTime     @default(now())
+
+  @@index([organizationId])
+  @@index([userId])
+}
+
+model Event {
+  id                String           @id @default(cuid())
+  organizationId    String
+  organization      Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name              String
+  slug              String           @unique
+  description       String
+  category          String
+  date              DateTime
+  startTime         String
+  endTime           String
+  venue             String
+  mode              String           @default("OFFLINE")
+  status            String           @default("DRAFT")
+  registrationOpen  Boolean          @default(false)
+  registrationStart DateTime?
+  registrationEnd   DateTime?
+  capacity          Int              @default(200)
+  banner            String?
+  logo              String?
+  videoUrl          String?
+  organizerName     String
+  contactEmail      String
+  theme             String           @default("{}")
+  formSettings      String           @default("{}")
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  sections          PageSection[]
+  fields            FormField[]
+  tickets           TicketCategory[]
+  registrations     Registration[]
+  reports           Report[]
+
+  @@index([organizationId])
+  @@index([slug])
+}
+
+model PageSection {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  content   String
+  visible   Boolean  @default(true)
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
+}
+
+model FormField {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  label     String
+  type      String
+  required  Boolean  @default(false)
+  options   String   @default("[]")
+  minLength Int?
+  maxLength Int?
+  minNumber   Int?
+  maxNumber   Int?
+  position    Int      @default(0)
+  placeholder String?
+  helpText    String?
+  width       String   @default("full")
+  conditions  String   @default("[]")
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
+}
+
+model TicketCategory {
+  id          String         @id @default(cuid())
+  eventId     String
+  event       Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  capacity    Int
+  position    Int            @default(0)
+  createdAt   DateTime       @default(now())
+  tickets     Registration[]
+
+  @@index([eventId])
+}
+
+model Registration {
+  id        String         @id @default(cuid())
+  publicId  String         @unique
+  eventId   String
+  event     Event          @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketId  String
+  ticket    TicketCategory @relation(fields: [ticketId], references: [id])
+  name      String
+  email     String
+  phone     String?
+  consent     Boolean    @default(false)
+  checkedInAt DateTime?
+  createdAt   DateTime   @default(now())
+  answers     Answer[]
+
+  @@unique([eventId, email])
+  @@index([eventId])
+  @@index([ticketId])
+  @@index([email])
+}
+
+model Answer {
+  id             String       @id @default(cuid())
+  registrationId String
+  registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  fieldId        String?
+  label          String
+  value          String
+
+  @@index([registrationId])
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  reason    String
+  details   String
+  status    String   @default("OPEN")
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
+}
+
+model AuditLog {
+  id             String        @id @default(cuid())
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  actorId        String?
+  action         String
+  targetId       String?
+  metadata       String        @default("{}")
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId])
+}
+
+model LandingTemplate {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  description    String?
+  sectionsJson   String   @default("[]")
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId])
+}
+
+model FormTemplate {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  name           String
+  description    String?
+  fieldsJson     String   @default("[]")
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId])
+}

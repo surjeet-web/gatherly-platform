@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Gatherly frontend on Cloudflare Workers (OpenNext).
+  // The API + database live on Vultr — set both URLs to your backend:
+  //   NEXT_PUBLIC_API_URL  (browser calls, baked at build time)
+  //   BACKEND_API_URL      (server-side fetches from Worker pages)
+  "name": "gatherly",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "NEXT_PUBLIC_API_URL": "https://api.example.com",
+    "BACKEND_API_URL": "https://api.example.com"
+  }
+  // After your domain is on Cloudflare, attach it here, e.g.:
+  // "routes": [{ "pattern": "example.com", "custom_domain": true },
+  //            { "pattern": "www.example.com", "custom_domain": true }]
+}
